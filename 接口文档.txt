@@ -1,0 +1,158 @@
+很好，这一步就是把你的系统规范成一份完整接口文档（类似小型 API 文档）。我给你整理成标准格式 + 可直接开发用。
+📘 在线祭祀系统 API 文档（完整版）
+✅ 一、统一规范
+📌 Base URL
+http://localhost:5000
+📌 通用返回格式
+{
+  "code": 0,
+  "msg": "success",
+  "data": {}
+}
+📌 状态码说明
+✅ 二、接口列表
+1️⃣ 注册接口
+📌 接口
+POST /api/register
+📌 请求参数（JSON）
+{
+  "name": "张三",
+  "id_card": "123456789012345678",
+  "password": "123456"
+}
+📌 参数说明
+📌 成功响应
+{
+  "code": 0,
+  "msg": "注册成功"
+}
+❌ 失败响应
+{
+  "code": 1,
+  "msg": "该身份证已注册"
+}
+2️⃣ 登录接口
+📌 接口
+POST /api/login
+📌 请求参数（JSON）
+{
+  "id_card": "123456789012345678",
+  "password": "123456"
+}
+📌 成功响应
+{
+  "code": 0,
+  "msg": "success",
+  "data": {
+    "user_id": 1,
+    "name": "张三"
+  }
+}
+❌ 失败响应
+{
+  "code": 1,
+  "msg": "账号或密码错误"
+}
+3️⃣ 获取亲属列表
+📌 接口
+GET /api/families
+📌 请求参数（Query）
+user_id=1
+📌 示例
+GET /api/families?user_id=1
+📌 成功响应
+{
+  "code": 0,
+  "data": [
+    {
+      "id": 1,
+      "name": "爷爷",
+      "generation": 2
+    },
+    {
+      "id": 2,
+      "name": "奶奶",
+      "generation": 2
+    },
+    {
+      "id": 3,
+      "name": "父亲",
+      "generation": 3
+    }
+  ]
+}
+4️⃣ 获取亲属详情（核心）
+📌 接口
+GET /api/family/{id}
+📌 示例
+GET /api/family/1
+📌 成功响应
+{
+  "code": 0,
+  "data": {
+    "name": "爷爷",
+    "generation": 2,
+    "photo": "/static/img/grave1.jpg",
+    "address": "南京雨花台公墓 A区3排"
+  }
+}
+❌ 失败（不存在）
+{
+  "code": 1,
+  "msg": "数据不存在"
+}
+5️⃣ 献花接口（可选但推荐 ⭐）
+📌 接口
+POST /api/flower
+📌 请求参数（JSON）
+{
+  "family_id": 1
+}
+📌 参数说明
+📌 成功响应
+{
+  "code": 0,
+  "msg": "献花成功"
+}
+📌 可扩展（进阶）
+如果你以后想记录：
+{
+  "family_id": 1,
+  "flower_type": "菊花",
+  "count": 1
+}
+✅ 三、完整调用流程（非常重要）
+🟢 用户流程
+注册 → 登录 → 获取亲属列表 → 查看详情 → 献花
+🔄 接口调用链
+POST /api/register
+      ↓
+POST /api/login
+      ↓
+GET /api/families
+      ↓
+GET /api/family/{id}
+      ↓
+POST /api/flower
+✅ 四、前端关键点
+📌 图片展示
+<img src="/static/img/grave1.jpg">
+📌 地图跳转
+<a href="https://uri.amap.com/search?keyword=南京雨花台公墓 A区3排" target="_blank">
+    查看地图
+</a>
+🎯 五、你现在的系统完成度
+你已经具备：
+✔ 数据库设计（规范）
+✔ 接口设计（完整）
+✔ 前后端交互模型
+✔ 图片 + 地图方案
+👉 这是一个完整 Web 项目架构
+🚀 下一步（你可以选）
+现在可以直接进入开发：
+👉 “写 Flask 后端实现这些接口”
+👉 或 “写前端 HTML 页面（调用接口）”
+如果你继续，我可以：
+👉 一步给你完整 Flask 后端（可运行）
+👉 或做一个完整前端页面（登录+列表+详情+献花）
+你说一句：“写后端” 或 “写前端”
